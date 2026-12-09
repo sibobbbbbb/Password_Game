@@ -7,7 +7,7 @@ const GameOverScreen = ({ isWinner, score, onPlayAgain }) => {
   const saveScore = async () => {
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL}/api/score/save`,
+        `${import.meta.env.VITE_BACKEND_URL}/api/score/save`,
         {
           method: "POST",
           headers: {

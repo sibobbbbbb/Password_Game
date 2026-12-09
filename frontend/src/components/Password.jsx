@@ -301,7 +301,7 @@ const Password = () => {
   // check password pemain
   const checkRules = async (textToCheck) => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/check`, {
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/check`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -359,7 +359,7 @@ const Password = () => {
       const rule8 = results.find((rule) => rule.id === 8);
       if (rule8 && flagImages.length === 0) {
         const flagDataResponse = await fetch(
-          `${process.env.REACT_APP_BACKEND_URL}/api/flags/random`
+          `${import.meta.env.VITE_BACKEND_URL}/api/flags/random`
         );              
         if (flagDataResponse.ok) {
           const flags = await flagDataResponse.json();
@@ -408,7 +408,7 @@ const Password = () => {
       const rule12 = results.find((rule) => rule.id === 12);
       if (rule12 && captchaImage === null) {
         const captchaDataResponse = await fetch(
-          `${process.env.REACT_APP_BACKEND_URL}/api/captchas/random`
+          `${import.meta.env.VITE_BACKEND_URL}/api/captchas/random`
         );        
         if (captchaDataResponse.ok) {
           const captchas = await captchaDataResponse.json();

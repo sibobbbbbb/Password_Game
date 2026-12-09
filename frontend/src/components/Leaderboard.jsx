@@ -6,7 +6,7 @@ const Leaderboard = ({ onBackToStart }) => {
   useEffect(() => {
     const fetchLeaderboard = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/score/leaderboard`);
+        const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/score/leaderboard`);
         const data = await response.json();
         setLeaderboard(data);
       } catch (error) {
